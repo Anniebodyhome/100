@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>富璟設計 — 質感生活空間設計</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FAF8F4;
+    --warm-white: #F5F1EB;
+    --stone: #E8E2D9;
+    --sand: #C8BBA8;
+    --taupe: #9A8E7E;
+    --brown: #6B5B4E;
+    --deep: #2C2420;
+    --gold: #B8924A;
+    --gold-light: #D4AC6A;
+    --text-body: #5C534A;
+    --font-serif: 'Noto Serif TC', serif;
+    --font-sans: 'Noto Sans TC', sans-serif;
+    --font-eng: 'Cormorant Garamond', serif;
+    --nav-h: 80px;
+  }
+
+  body {
+    background-color: var(--cream);
+    color: var(--text-body);
+    font-family: var(--font-sans);
+    line-height: 1.7;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, .serif {
+    font-family: var(--font-serif);
+    color: var(--deep);
+    font-weight: 400;
+  }
+
+  a { text-decoration: none; color: inherit; transition: all 0.4s ease; }
+
+  /* NAVIGATION */
+  .navbar {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: var(--nav-h);
+    background-color: rgba(250, 248, 244, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 4%; z-index: 1000;
+    border-bottom: 1px solid rgba(200,187,168,0.2);
+  }
+
+  .nav-logo {
+    display: flex; flex-direction: column;
+  }
+  .nav-logo .main {
+    font-family: var(--font-serif);
+    font-size: 1.35rem; font-weight: 500; tracking: 0.15em;
+    color: var(--deep); letter-spacing: 0.1em;
+  }
+  .nav-logo .sub {
+    font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.3em;
+    color: var(--taupe); margin-top: 2px;
+  }
+
+  .nav-menu { display: flex; gap: 40px; align-items: center; }
+  .nav-link {
+    font-size: 0.9rem; letter-spacing: 0.05em; color: var(--text-body);
+    position: relative; padding: 4px 0;
+  }
+  .nav-link::after {
+    content: ''; position: absolute; bottom: 0; left: 50%; width: 0; height: 1px;
+    background-color: var(--gold); transition: all 0.4s ease; transform: translateX(-50%);
+  }
+  .nav-link:hover { color: var(--gold); }
+  .nav-link:hover::after { width: 100%; }
+
+  .nav-btn {
+    border: 1px solid var(--sand); padding: 10px 24px; font-size: 0.85rem;
+    letter-spacing: 0.1em; background: transparent; cursor: pointer;
+  }
+  .nav-btn:hover { background-color: var(--deep); color: white; border-color: var(--deep); }
+
+  .nav-toggle { display: none; flex-direction: column; gap: 6px; cursor: pointer; z-index: 1010; }
+  .nav-toggle span { width: 26px; height: 1px; background-color: var(--deep); transition: all 0.3s ease; }
+
+  .nav-drawer {
+    position: fixed; top: 0; right: -100%; width: 80%; max-width: 320px; height: 100vh;
+    background-color: var(--cream); z-index: 1005; padding: 100px 40px;
+    display: flex; flex-direction: column; gap: 30px; box-shadow: -5px 0 25px rgba(0,0,0,0.05);
+    transition: right 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .nav-drawer.open { right: 0; }
+  .nav-drawer .nav-link { font-size: 1.1rem; }
+
+  /* BANNER SLIDER */
+  .banner {
+    width: 100%; height: calc(100vh - var(--nav-h)); position: relative;
+    overflow: hidden; background-color: var(--deep);
+  }
+  .slides { width: 100%; height: 100%; position: relative; }
+  .slide {
+    position: absolute; top:0; left:0; width:100%; height:100%;
+    opacity: 0; transition: opacity 1.4s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: scale(1.04); transition: opacity 1.4s ease, transform 8s ease;
+  }
+  .slide.active { opacity: 1; transform: scale(1); }
+  .slide img { width: 100%; height: 100%; object-fit: cover; }
+  .slide-overlay {
+    position: absolute; top:0; left:0; width:100%; height:100%;
+    background: linear-gradient(to right, rgba(26,21,19,0.55) 0%, rgba(26,21,19,0.2) 100%);
+  }
+
+  .banner-content {
+    position: absolute; top: 50%; left: 8%; transform: translateY(-50%);
+    color: white; z-index: 10; max-width: 600px;
+  }
+  .banner-eyebrow {
+    font-family: var(--font-eng); font-style: italic; font-size: 1.6rem;
+    color: var(--gold-light); margin-bottom: 15px; letter-spacing: 0.05em;
+    opacity: 0; transform: translateY(20px); animation: fadeInMove 1s 0.3s forwards;
+  }
+  .banner-title {
+    font-size: 3.4rem; color: white; line-height: 1.4; margin-bottom: 25px;
+    letter-spacing: 0.1em; font-weight: 300; white-space: pre-line;
+    opacity: 0; transform: translateY(20px); animation: fadeInMove 1s 0.6s forwards;
+  }
+  .banner-sub {
+    font-size: 1rem; color: rgba(255,255,255,0.75); margin-bottom: 40px;
+    letter-spacing: 0.15em; font-weight: 300;
+    opacity: 0; transform: translateY(20px); animation: fadeInMove 1s 0.9s forwards;
+  }
+  .banner-cta {
+    display: inline-block; padding: 14px 36px; border: 1px solid white;
+    color: white; font-size: 0.85rem; letter-spacing: 0.15em;
+    opacity: 0; transform: translateY(20px); animation: fadeInMove 1s 1.2s forwards;
+  }
+  .banner-cta:hover { background-color: white; color: var(--deep); }
+
+  @keyframes fadeInMove {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .slide-dots {
+    position: absolute; bottom: 40px; left: 8%; z-index: 10;
+    display: flex; gap: 15px; align-items: center;
+  }
+  .dot {
+    width: 35px; height: 2px; background-color: rgba(255,255,255,0.3);
+    cursor: pointer; transition: all 0.4s ease;
+  }
+  .dot.active { background-color: var(--gold-light); width: 60px; }
+
+  .slide-label {
+    position: absolute; bottom: 38px; right: 8%; z-index: 10;
+    color: rgba(255,255,255,0.6); font-family: var(--font-eng);
+    font-size: 1.1rem; letter-spacing: 0.1em;
+  }
+
+  /* SECTION STANDARD */
+  .section-container { padding: 100px 8%; }
+  .section-header { margin-bottom: 60px; }
+  .section-eng {
+    font-family: var(--font-eng); font-style: italic; font-size: 1.5rem;
+    color: var(--gold); margin-bottom: 8px; display: block;
+  }
+  .section-title { font-size: 2rem; color: var(--deep); letter-spacing: 0.05em; }
+
+  /* ABOUT STRIP */
+  .about-strip { display: flex; background-color: var(--warm-white); padding: 0; align-items: center; }
+  .about-img { flex: 1; height: 600px; overflow: hidden; }
+  .about-img img { width: 100%; height: 100%; object-fit: cover; }
+  .about-text { flex: 1; padding: 80px 8%; }
+  .about-text p { margin-bottom: 25px; font-size: 0.95rem; color: var(--text-body); text-align: justify; }
+
+  /* WORKS MOSAIC */
+  .works-mosaic {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 40px;
+  }
+  .work-item {
+    position: relative; height: 450px; overflow: hidden; cursor: pointer;
+  }
+  .work-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1); }
+  .work-hover {
+    position: absolute; top:0; left:0; width:100%; height:100%;
+    background-color: rgba(44,36,32,0.7); opacity:0; transition: all 0.5s ease;
+    display: flex; justify-content: center; align-items: center; padding: 30px;
+  }
+  .work-hover-title {
+    color: white; font-family: var(--font-serif); font-size: 1.25rem;
+    border-bottom: 1px solid var(--gold); padding-bottom: 10px; letter-spacing: 0.05em;
+    transform: translateY(15px); transition: transform 0.5s ease;
+  }
+  .work-item:hover img { transform: scale(1.05); }
+  .work-item:hover .work-hover { opacity: 1; }
+  .work-item:hover .work-hover-title { transform: translateY(0); }
+
+  /* SERVICES */
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+  .service-card {
+    background-color: var(--warm-white); padding: 50px 35px; border-top: 2px solid transparent;
+    transition: all 0.4s ease;
+  }
+  .service-card:hover { border-top-color: var(--gold); background-color: white; transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.02); }
+  .service-num { font-family: var(--font-eng); font-size: 1.8rem; color: var(--sand); display: block; margin-bottom: 20px; }
+  .service-card h3 { font-size: 1.2rem; margin-bottom: 15px; letter-spacing: 0.05em; }
+  .service-card p { font-size: 0.88rem; color: var(--taupe); }
+
+  /* FOOTER */
+  footer { background-color: var(--deep); color: var(--stone); padding: 80px 8% 40px 8%; font-size: 0.88rem; }
+  .footer-main { display: flex; justify-content: space-between; margin-bottom: 60px; flex-wrap: wrap; gap: 40px; }
+  .footer-brand { max-width: 300px; }
+  .footer-logo { font-family: var(--font-serif); font-size: 1.5rem; color: white; letter-spacing: 0.1em; margin-bottom: 15px; }
+  .footer-brand p { color: var(--taupe); font-size: 0.85rem; }
+  .footer-links { display: flex; gap: 80px; }
+  .footer-col h4 { color: white; font-size: 0.95rem; margin-bottom: 20px; letter-spacing: 0.05em; font-weight: 500; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .footer-col a:hover { color: var(--gold-light); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.05); padding-top: 30px; display: flex; justify-content: space-between; color: var(--taupe); font-size: 0.78rem; }
+
+  /* RESPONSIVE */
+  @media (max-width: 992px) {
+    .nav-menu { display: none; }
+    .nav-toggle { display: flex; }
+    .banner-title { font-size: 2.6rem; }
+    .about-strip { flex-direction: column; }
+    .about-img { width: 100%; height: 400px; }
+    .works-mosaic { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-logo">
+      <span class="main">富璟設計</span>
+      <span class="sub">Fu Ching Design</span>
+    </div>
+    <div class="nav-menu">
+      <a href="#about" class="nav-link">關於我們</a>
+      <a href="#works" class="nav-link">精選作品</a>
+      <a href="#services" class="nav-link">服務項目</a>
+      <button class="nav-btn">預約諮詢</button>
+    </div>
+    <div class="nav-toggle" id="navToggle" onclick="toggleNav()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </header>
+
+  <div class="nav-drawer" id="navDrawer">
+    <a href="#about" class="nav-link">關於我們</a>
+    <a href="#works" class="nav-link">精選作品</a>
+    <a href="#services" class="nav-link">服務項目</a>
+    <button class="nav-btn" style="margin-top: 20px; width: 100%;">預約諮詢</button>
+  </div>
+
+  <section class="banner" style="padding:0; margin-top:var(--nav-h);">
+    <div class="slides" id="slides">
+      <div class="slide active">
+        <img src="banner-01.jpg" alt="輕盈自然風格">
+        <div class="slide-overlay"></div>
+      </div>
+      <div class="slide">
+        <img src="banner-02.jpg" alt="現代極簡風格">
+        <div class="slide-overlay"></div>
+      </div>
+      <div class="slide">
+        <img src="banner-03.jpg" alt="自然質感風格">
+        <div class="slide-overlay"></div>
+      </div>
+      <div class="slide">
+        <img src="banner-04.jpg" alt="當代工業風格">
+        <div class="slide-overlay"></div>
+      </div>
+    </div>
+
+    <div class="banner-content" id="bannerContent">
+      <p class="banner-eyebrow">Interior Design Studio</p>
+      <h1 class="banner-title" id="bannerTitle">以空間<br>詮釋生活美學</h1>
+      <p class="banner-sub" id="bannerSub">每一個空間，都是一段故事的開始</p>
+      <a href="#works" class="banner-cta">探索作品 →</a>
+    </div>
+
+    <div class="slide-dots" id="slideDots">
+      <div class="dot active" onclick="goTo(0)"></div>
+      <div class="dot" onclick="goTo(1)"></div>
+      <div class="dot" onclick="goTo(2)"></div>
+      <div class="dot" onclick="goTo(3)"></div>
+    </div>
+
+    <div class="slide-label" id="slideLabel">01 / 04</div>
+  </section>
+
+  <div class="about-strip" id="about">
+    <div class="about-img">
+      <img src="banner-02.jpg" alt="關於富璟設計">
+    </div>
+    <div class="about-text">
+      <div class="section-header" style="margin-bottom: 35px;">
+        <span class="section-eng">Philosophy</span>
+        <h2 class="section-title">關於富璟設計</h2>
+      </div>
+      <p>富璟設計創立於對空間美學與生活機能的極致追求。我們深信，室內設計不僅是建材與色彩的堆砌，更是居住者內心世界與生活態度的實體延伸。每一個案件，我們都將其視為獨一無二的藝術品予以雕琢。</p>
+      <p>我們的團隊擅長傾聽、觀察，並轉化需求。從動線的流暢度、光影的採集，到微小細節的工藝表現，皆展現我們對質感的堅持。富璟設計，致力於為您構築優雅、溫暖且具備傳承價值的專屬歸所。</p>
+    </div>
+  </div>
+
+  <div class="section-container" id="works">
+    <div class="section-header">
+      <span class="section-eng">Selected Works</span>
+      <h2 class="section-title">精選作品 Portfolio</h2>
+    </div>
+    <div class="works-mosaic">
+      <div class="work-item">
+        <img src="banner-01.jpg" alt="輕盈自然 — 台北市大安區">
+        <div class="work-hover"><div class="work-hover-title">輕盈自然 — 台北大安</div></div>
+      </div>
+      <div class="work-item">
+        <img src="banner-02.jpg" alt="現代極簡">
+        <div class="work-hover"><div class="work-hover-title">現代極簡 — 新北板橋</div></div>
+      </div>
+      <div class="work-item">
+        <img src="banner-03.jpg" alt="自然質感">
+        <div class="work-hover"><div class="work-hover-title">自然質感 — 台中西屯</div></div>
+      </div>
+      <div class="work-item">
+        <img src="banner-04.jpg" alt="工業當代">
+        <div class="work-hover"><div class="work-hover-title">工業當代 — 台北信義</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-container" id="services" style="background-color: var(--warm-white);">
+    <div class="section-header">
+      <span class="section-eng">Our Expertise</span>
+      <h2 class="section-title">服務項目</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="service-num">01</span>
+        <h3>住宅空間設計</h3>
+        <p>量身打造充滿個人特質的精緻家居。從全屋規劃、動線重整到軟裝美學，營造舒適度與生活品味兼具的私密場域。</p>
+      </div>
+      <div class="service-card">
+        <span class="service-num">02</span>
+        <h3>商業空間規劃</h3>
+        <p>結合品牌精神與商業機能的空間設計。涵蓋頂級辦公室、精品零售、餐飲美學空間，以空間張力為品牌創造最大價值。</p>
+      </div>
+      <div class="service-card">
+        <span class="service-num">03</span>
+        <h3>工程監造管理</h3>
+        <p>堅持最高標準的工程品質與細節掌控。專業施工團隊配合嚴密監工，確保圖面完美落實，提供最令人安心的交屋品質。</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-main">
+      <div class="footer-brand">
+        <div class="footer-logo">富璟設計</div>
+        <p>以匠心獨具的眼光，為您勾勒生活的本質。讓每個空間，都成為能安頓心靈的藝術場域。</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>連結</h4>
+          <ul>
+            <li><a href="#about">關於我們</a></li>
+            <li><a href="#works">精選作品</a></li>
+            <li><a href="#services">服務項目</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>聯絡</h4>
+          <ul>
+            <li>電話：02-2345-6789</li>
+            <li>信箱：info@fuchingdesign.com</li>
+            <li>地址：台北市信義區設計路100號</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 富璟設計 Fu Ching Design Studio. All Rights Reserved.</span>
+      <span>網頁設計：富璟美學團隊</span>
+    </div>
+  </footer>
+
+<script>
+  // Mobile Nav Toggle
+  const navToggle = document.getElementById('navToggle');
+  const navDrawer = document.getElementById('navDrawer');
+
+  function toggleNav() {
+    navDrawer.classList.toggle('open');
+    const spans = navToggle.querySelectorAll('span');
+    if (navDrawer.classList.contains('open')) {
+      spans[0].style.transform = 'translateY(7px) rotate(45deg)';
+      spans[1].style.opacity = '0';
+      spans[2].style.transform = 'translateY(-7px) rotate(-45deg)';
+    } else {
+      spans[0].style.transform = 'none';
+      spans[1].style.opacity = '1';
+      spans[2].style.transform = 'none';
+    }
+  }
+
+  navDrawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    if (navDrawer.classList.contains('open')) toggleNav();
+  }));
+
+  // Slider
+  const slides = document.querySelectorAll('.slide');
+  const dots = document.querySelectorAll('.dot');
+  const slideLabel = document.getElementById('slideLabel');
+  const bannerTitle = document.getElementById('bannerTitle');
+  const bannerSub = document.getElementById('bannerSub');
+  let current = 0;
+  let timer;
+
+  const titles = ['以空間\n詮釋生活美學', '純粹之中\n見真實之美', '自然光線\n定義空間溫度', '深沉色調\n演繹當代品味'];
+  const subs = ['每一個空間，都是一段故事的開始', '極簡，是一種對生活的態度', '讓陽光成為最好的設計師', '品味，藏於細節之中'];
+
+  function goTo(n) {
+    slides[current].classList.remove('active');
+    dots[current].classList.remove('active');
+    current = n;
+    slides[current].classList.add('active');
+    dots[current].classList.add('active');
+    slideLabel.textContent = '0' + (current + 1) + ' / 04';
+    bannerTitle.textContent = titles[current];
+    bannerSub.textContent = subs[current];
+    resetTimer();
+  }
+
+  function resetTimer() {
+    clearInterval(timer);
+    timer = setInterval(() => {
+      let next = (current + 1) % slides.length;
+      goTo(next);
+    }, 5000);
+  }
+
+  // Init slider
+  resetTimer();
+</script>
+</body>
+</html>
